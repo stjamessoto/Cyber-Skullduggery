@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://player"]
+
+[ext_resource type="Script" uid="uid://b2n5ggyq2p2bg" path="res://actors/player/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_pieces/torso.svg" id="2_torso"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_pieces/head.svg" id="3_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_pieces/pirate_hat.svg" id="4_hat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_pieces/arm.svg" id="5_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_pieces/leg.svg" id="6_leg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_pieces/peg_leg.svg" id="7_peg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 18.0
+height = 80.0
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.0001
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterVisuals/LeftLeg:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterVisuals/RightLeg:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CharacterVisuals/LeftArm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CharacterVisuals/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CharacterVisuals/Head:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -24)]
+}
+
+[sub_resource type="Animation" id="Animation_walk"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterVisuals/LeftLeg:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.4, -0.4, 0.4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterVisuals/RightLeg:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.4, 0.4, -0.4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CharacterVisuals/LeftArm:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.3, 0.3, -0.3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CharacterVisuals/RightArm:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.3, -0.3, 0.3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CharacterVisuals/Head:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -24), Vector2(0, -21), Vector2(0, -24), Vector2(0, -21), Vector2(0, -24)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_default"]
+_data = {
+"RESET": SubResource("Animation_reset"),
+"walk": SubResource("Animation_walk"),
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=1837722743 groups=["player"]]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1108175468]
+shape = SubResource("CapsuleShape2D_player")
+
+[node name="CharacterVisuals" type="Node2D" parent="."]
+position = Vector2(0, -16)
+
+[node name="RightArm" type="Sprite2D" parent="CharacterVisuals"]
+texture = ExtResource("5_arm")
+position = Vector2(16, -8)
+offset = Vector2(0, 17)
+z_index = -1
+
+[node name="RightLeg" type="Sprite2D" parent="CharacterVisuals"]
+texture = ExtResource("7_peg")
+position = Vector2(9, 24)
+offset = Vector2(0, 19)
+z_index = -1
+
+[node name="Torso" type="Sprite2D" parent="CharacterVisuals"]
+texture = ExtResource("2_torso")
+position = Vector2(0, 2)
+scale = Vector2(0.17, 0.17)
+
+[node name="Head" type="Node2D" parent="CharacterVisuals"]
+position = Vector2(0, -24)
+z_index = 2
+
+[node name="HeadSprite" type="Sprite2D" parent="CharacterVisuals/Head"]
+texture = ExtResource("3_head")
+scale = Vector2(0.17, 0.17)
+
+[node name="PirateHat" type="Sprite2D" parent="CharacterVisuals/Head"]
+texture = ExtResource("4_hat")
+position = Vector2(0, -18)
+scale = Vector2(0.17, 0.17)
+
+[node name="LeftLeg" type="Sprite2D" parent="CharacterVisuals"]
+texture = ExtResource("6_leg")
+position = Vector2(-9, 24)
+offset = Vector2(0, 16)
+z_index = 1
+
+[node name="LeftArm" type="Sprite2D" parent="CharacterVisuals"]
+texture = ExtResource("5_arm")
+position = Vector2(-16, -8)
+offset = Vector2(0, 17)
+z_index = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_default")
+}

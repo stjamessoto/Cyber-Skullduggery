@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://f73n5nkv0oj7"]
+
+[ext_resource type="Script" uid="uid://caomqgwitienh" path="res://scenes/islands/neon_slums.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://actors/npc/base_npc.tscn" id="2_npc"]
+
+[node name="NeonSlums" type="Node2D" unique_id=1034610120]
+script = ExtResource("1_level")
+
+[node name="Background" type="ParallaxBackground" parent="." unique_id=479215154]
+
+[node name="FarLayer" type="ParallaxLayer" parent="Background"]
+motion_scale = Vector2(0.08, 0.03)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="FarRect" type="ColorRect" parent="Background/FarLayer"]
+mouse_filter = 2
+color = Color(0.04, 0.01, 0.18, 1)
+size = Vector2(4000, 2000)
+position = Vector2(-2000, -1000)
+
+[node name="MidLayer" type="ParallaxLayer" parent="Background"]
+motion_scale = Vector2(0.35, 0.12)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="MidRect" type="ColorRect" parent="Background/MidLayer"]
+mouse_filter = 2
+color = Color(0.52, 0.0, 0.78, 1)
+size = Vector2(4000, 900)
+position = Vector2(-2000, -200)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=478222318]
+position = Vector2(100, 300)
+
+[node name="Jax" parent="." instance=ExtResource("2_npc")]
+position = Vector2(320, 278)
+npc_name = "Jax"
+dialogue_lines = Array[String](["Hey, you. Yeah, you with the mouse.", "The Neon Slums aren't safe anymore. Something's coming.", "Find the data chip before they do. Bring it to me."])
